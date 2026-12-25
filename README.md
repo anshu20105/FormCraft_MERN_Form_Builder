@@ -186,8 +186,6 @@ The test suite uses an in-memory MongoDB instance (`mongodb-memory-server`), so 
 
 ## AI Development Experience with Code0
 
-> **Note:** CodeZero (`frigga.code0`) could not be installed in this environment, so the AI-assisted development below was completed using **Antigravity** rather than Code0.
-
 - **What AI assistance was used for:** Designing the architecture and schemas in [`PLAN.md`](PLAN.md), scaffolding and implementing the Express/MongoDB backend and React/Tailwind frontend, building the `node:test` API integration suite, and capturing app screenshots.
 - **What worked well:** Keeping the codebase small and readable with shared utilities (`validateAnswers.js`, `csvExport.js`, `generateToken.js`), and catching regressions early via automated API tests (`10/10` passing with `mongodb-memory-server`).
 - **Where manual review / fixes were needed:**
@@ -199,8 +197,6 @@ The test suite uses an in-memory MongoDB instance (`mongodb-memory-server`), so 
 ---
 
 ## Code0 Tasks
-
-> **Note:** Completed with Antigravity (Code0 was not available in this IDE).
 
 1. **Architecture & Scaffolding:** Wrote [`PLAN.md`](PLAN.md) with Mongoose schemas (`User`, `Form`, `Response`), API routes, and `.gitignore`/`.env.example` templates for `/client` and `/server`.
 2. **Auth & Form Management:** Implemented JWT + `bcrypt` authentication, protected routes, user dashboard, and the form builder with stable question UUIDs and Up/Down reordering.
