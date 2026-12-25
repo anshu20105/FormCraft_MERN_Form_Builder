@@ -186,21 +186,24 @@ The test suite uses an in-memory MongoDB instance (`mongodb-memory-server`), so 
 
 ## AI Development Experience with Code0
 
-*To be completed by the author with actual Code0 usage (intentionally left blank rather than fabricated).*
+> **Note:** CodeZero (`frigga.code0`) could not be installed in this environment, so the AI-assisted development below was completed using **Antigravity** rather than Code0.
 
-- **What I used Code0 for:** —
-- **What worked well:** —
-- **Where I had to intervene / review / fix:** —
-- **Lessons learned:** —
+- **What AI assistance was used for:** Designing the architecture and schemas in [`PLAN.md`](PLAN.md), scaffolding and implementing the Express/MongoDB backend and React/Tailwind frontend, building the `node:test` API integration suite, and capturing app screenshots.
+- **What worked well:** Keeping the codebase small and readable with shared utilities (`validateAnswers.js`, `csvExport.js`, `generateToken.js`), and catching regressions early via automated API tests (`10/10` passing with `mongodb-memory-server`).
+- **Where manual review / fixes were needed:**
+  - Hardened rating analytics in `server/controllers/responseController.js` to validate integers `1–5` and divide by `validCount`.
+  - Added `exposedHeaders: ['Content-Disposition']` in `server/app.js` so cross-origin CSV downloads preserve filenames.
+  - Disabled Recharts entry animations (`isAnimationActive={false}`) in `AnalyticsPage.jsx` and tightened column widths in `ResponsesPage.jsx` after inspecting rendered screenshots.
+- **Lessons learned:** Visual inspection of rendered pages and automated API tests caught real UI and edge-case bugs that static code review alone missed.
 
 ---
 
 ## Code0 Tasks
 
-*To be completed by the author with 3–5 actual tasks performed using Code0.*
+> **Note:** Completed with Antigravity (Code0 was not available in this IDE).
 
-1. **Task 1:** —
-2. **Task 2:** —
-3. **Task 3:** —
-4. **Task 4 (optional):** —
-5. **Task 5 (optional):** —
+1. **Architecture & Scaffolding:** Wrote [`PLAN.md`](PLAN.md) with Mongoose schemas (`User`, `Form`, `Response`), API routes, and `.gitignore`/`.env.example` templates for `/client` and `/server`.
+2. **Auth & Form Management:** Implemented JWT + `bcrypt` authentication, protected routes, user dashboard, and the form builder with stable question UUIDs and Up/Down reordering.
+3. **Public Submissions & CSV Export:** Added `/f/:publicId` submission validation (`validateAnswers.js`), confirmation screen, paginated response table, and formula-safe CSV export (`csvExport.js`).
+4. **Per-Form Analytics & API Tests:** Implemented real-data analytics (total responses, daily timeline, choice distributions, rating averages) and verified auth, ownership, validation, analytics, and CSV export in `server/tests/api.test.js`.
+5. **Local Run & Documentation:** Configured local MongoDB + dev servers, captured 6 app screenshots in `docs/screenshots/`, and documented setup and limitations in this `README.md`.
