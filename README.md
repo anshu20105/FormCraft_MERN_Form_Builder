@@ -44,9 +44,11 @@ Create forms, publish a shareable link, validate submissions on the server, brow
 
 ```text
 Frigga/
-├── PLAN.md                        # Initial architecture & API plan
+├── PLAN.md                        # Architecture & API specification
 ├── README.md
 ├── .gitignore
+├── docs/
+│   └── screenshots/               # App screenshots embedded in this README
 ├── client/                        # React + Vite frontend
 │   ├── .env.example
 │   ├── package.json
@@ -184,21 +186,21 @@ The test suite uses an in-memory MongoDB instance (`mongodb-memory-server`), so 
 
 ## AI Development Experience with Code0
 
-<!-- TODO: Replace this section with your own honest experience using Code0 on this project. -->
+*To be completed by the author with actual Code0 usage (intentionally left blank rather than fabricated).*
 
-- **What I used Code0 for:** `[TODO: fill in]`
-- **What worked well:** `[TODO: fill in]`
-- **Where I had to intervene / review / fix:** `[TODO: fill in]`
-- **Lessons learned:** `[TODO: fill in]`
+- **What I used Code0 for:** —
+- **What worked well:** —
+- **Where I had to intervene / review / fix:** —
+- **Lessons learned:** —
 
 ---
 
 ## Code0 Tasks
 
-<!-- TODO: Fill in 3–5 real tasks you completed with Code0. -->
+*To be completed by the author with 3–5 actual tasks performed using Code0.*
 
-1. **Task 1:** `[TODO: task title and brief description]`
-2. **Task 2:** `[TODO: task title and brief description]`
-3. **Task 3:** `[TODO: task title and brief description]`
-4. **Task 4 (optional):** `[TODO: task title and brief description]`
-5. **Task 5 (optional):** `[TODO: task title and brief description]`
+1. **Task 1:** —
+2. **Task 2:** —
+3. **Task 3:** —
+4. **Task 4 (optional):** —
+5. **Task 5 (optional):** —

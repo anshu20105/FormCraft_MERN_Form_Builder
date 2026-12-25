@@ -13,7 +13,7 @@ FormCraft is a small, readable MERN form builder that solves one clear problem: 
 | Routing | React Router v6 | Client-side pages and protected routes |
 | HTTP | Axios | API client with shared base URL and auth interceptor |
 | Icons | Lucide (`lucide-react`) | Clean UI icons |
-| Charts | Recharts | Bar/line/pie charts for response analytics |
+| Charts | Recharts | Line and bar charts for response analytics |
 | Backend | Node.js + Express 4 | REST API server (ES Modules) |
 | Database | MongoDB + Mongoose 8 | Document storage and schema validation |
 | Auth | JWT (`jsonwebtoken`) + `bcrypt` | Stateless Bearer token authentication & salted password hashing |
@@ -45,7 +45,10 @@ FormCraft is a small, readable MERN form builder that solves one clear problem: 
 ```text
 Frigga/
 ├── PLAN.md
+├── README.md
 ├── .gitignore
+├── docs/
+│   └── screenshots/               # App screenshots used in README.md
 ├── client/
 │   ├── .env.example
 │   ├── index.html
@@ -77,7 +80,8 @@ Frigga/
 └── server/
     ├── .env.example
     ├── package.json
-    ├── server.js                  # Express app setup, middleware, routes, server start
+    ├── app.js                     # Express app setup, middleware, routes (imported by server.js & tests)
+    ├── server.js                  # Loads env, connects MongoDB, starts HTTP server
     ├── config/
     │   └── db.js                  # Mongoose connection helper
     ├── models/
@@ -97,6 +101,8 @@ Frigga/
     ├── middleware/
     │   ├── authMiddleware.js      # Verifies JWT, attaches req.user
     │   └── errorMiddleware.js     # Central error handler & 404 handler
+    ├── tests/
+    │   └── api.test.js            # Integration tests (auth, ownership, validation, analytics, CSV)
     └── utils/
         ├── csvExport.js           # Builds safe CSV string from form + responses
         ├── generateToken.js       # Signs JWT for a user ID
@@ -203,7 +209,7 @@ Base URL: `/api`
 ### 6.1 Health
 | Method | Endpoint | Auth | Description |
 | --- | --- | --- | --- |
-| GET | `/api/health` | Public | Server liveness check (`{ status: 'ok' }`) |
+| GET | `/api/health` | Public | Server liveness check (`{ status: 'ok', service: 'formcraft-server' }`) |
 
 ### 6.2 Auth (`/api/auth`)
 | Method | Endpoint | Auth | Request Body | Response |
@@ -236,7 +242,7 @@ Base URL: `/api`
 | GET | `/api/forms/:formId/responses` | `?page=1&limit=25` | `200 { form, responses, total, page, totalPages }` |
 | DELETE | `/api/forms/:formId/responses/:responseId` | — | `200 { message: 'Response deleted' }` |
 | GET | `/api/forms/:formId/export` | — | `200 text/csv` (`Content-Disposition: attachment; filename="<slug>-responses.csv"`) |
-| GET | `/api/forms/:formId/analytics` | — | `200 { totalResponses, timeline: [{ date, count }], questions: [...] }` |
+| GET | `/api/forms/:formId/analytics` | — | `200 { form, totalResponses, timeline: [{ date, count }], questions: [...] }` |
 
 #### Analytics payload shape per question
 - `multiple_choice` / `checkbox` / `dropdown`: `{ questionId, label, type, answeredCount, breakdown: [{ option, count, percentage }] }`
@@ -264,7 +270,7 @@ Base URL: `/api`
 
 - **Password hashing:** `bcrypt` with 10 salt rounds; never returned in API responses.
 - **JWT auth:** Signed with `JWT_SECRET` and configurable `JWT_EXPIRES_IN` (default `7d`). Invalid/expired tokens return `401`.
-- **Authorization:** Every form/response/export/analytics endpoint checks `form.owner.toString() === req.user.id` and returns `404` or `403` otherwise.
+- **Authorization:** Every form/response/export/analytics endpoint checks `form.owner.equals(req.user._id)` and returns `404` if the form doesn't exist or `403` if owned by another user.
 - **Draft protection:** Public `GET` and `POST` endpoints only allow forms with `status === 'published'`.
 - **Input validation:** Server validates required questions, rating bounds (1–5), allowed options for choice/checkbox/dropdown, and rejects unknown question IDs.
 - **CSV safety:** Quote fields per RFC 4180 and prefix cells starting with `=`, `+`, `-`, `@`, `\t`, or `\r` with a single quote (`'`) to prevent spreadsheet formula injection.
@@ -272,11 +278,11 @@ Base URL: `/api`
 
 ---
 
-## 9. Planned Build Order (after approval)
+## 9. Build Status
 
-1. **Auth:** `User` model, `generateToken`, `authMiddleware`, `authController`, `authRoutes`, plus client `AuthContext`, `ProtectedRoute`, `LoginPage`, `RegisterPage`.
-2. **Forms & Dashboard:** `Form` model, `formController`, `formRoutes`, `DashboardPage`, `FormBuilderPage`, `QuestionEditor`.
-3. **Publish & Submissions:** `Response` model, `validateAnswers`, `publicController`, `publicRoutes`, `PublicFormPage`, `QuestionInput`.
-4. **Responses & CSV Export:** `responseController`, `responseRoutes`, `csvExport`, `ResponsesPage`.
-5. **Analytics:** Analytics aggregation endpoint, `AnalyticsPage` with Recharts visualizations.
-6. **Final Review:** End-to-end check of every flow and error state.
+- [x] **Auth:** `User` model, `generateToken`, `authMiddleware`, `authController`, `authRoutes`, plus client `AuthContext`, `ProtectedRoute`, `LoginPage`, `RegisterPage`.
+- [x] **Forms & Dashboard:** `Form` model, `formController`, `formRoutes`, `DashboardPage`, `FormBuilderPage`, `QuestionEditor`.
+- [x] **Publish & Submissions:** `Response` model, `validateAnswers`, `publicController`, `publicRoutes`, `PublicFormPage`, `QuestionInput`.
+- [x] **Responses & CSV Export:** `responseController`, `responseRoutes`, `csvExport`, `ResponsesPage`.
+- [x] **Analytics:** Real-data analytics endpoint and `AnalyticsPage` with Recharts line/bar visualizations.
+- [x] **Tests & Documentation:** API integration test suite (`server/tests/api.test.js`), `README.md`, and screenshots (`docs/screenshots/`).
