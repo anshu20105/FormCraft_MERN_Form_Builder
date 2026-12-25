@@ -134,6 +134,7 @@ export default function AnalyticsPage() {
                           stroke={accent}
                           strokeWidth={2.5}
                           dot={{ r: 4, fill: accent }}
+                          isAnimationActive={false}
                         />
                       </LineChart>
                     </ResponsiveContainer>
@@ -165,7 +166,13 @@ export default function AnalyticsPage() {
                                   stroke="#64748b"
                                 />
                                 <Tooltip />
-                                <Bar dataKey="count" name="Selections" fill={accent} radius={[4, 4, 0, 0]} />
+                                <Bar
+                                  dataKey="count"
+                                  name="Selections"
+                                  fill={accent}
+                                  radius={[4, 4, 0, 0]}
+                                  isAnimationActive={false}
+                                />
                               </BarChart>
                             </ResponsiveContainer>
                           </div>
@@ -218,7 +225,13 @@ export default function AnalyticsPage() {
                                   stroke="#64748b"
                                 />
                                 <Tooltip />
-                                <Bar dataKey="count" name="Responses" fill={accent} radius={[4, 4, 0, 0]} />
+                                <Bar
+                                  dataKey="count"
+                                  name="Responses"
+                                  fill={accent}
+                                  radius={[4, 4, 0, 0]}
+                                  isAnimationActive={false}
+                                />
                               </BarChart>
                             </ResponsiveContainer>
                           </div>

@@ -162,16 +162,23 @@ The test suite uses an in-memory MongoDB instance (`mongodb-memory-server`), so 
 
 ## Screenshots
 
-<!-- Add screenshots here once you capture them -->
+### Dashboard
+![FormCraft Dashboard](docs/screenshots/dashboard.png)
 
-| View | Screenshot |
-| --- | --- |
-| Login / Register | `<!-- TODO: add screenshot path or image -->` |
-| Dashboard | `<!-- TODO: add screenshot path or image -->` |
-| Form Builder | `<!-- TODO: add screenshot path or image -->` |
-| Public Form | `<!-- TODO: add screenshot path or image -->` |
-| Responses & CSV Export | `<!-- TODO: add screenshot path or image -->` |
-| Analytics | `<!-- TODO: add screenshot path or image -->` |
+### Form Builder
+![FormCraft Form Builder](docs/screenshots/form-builder.png)
+
+### Public Form
+![FormCraft Public Form](docs/screenshots/public-form.png)
+
+### Responses & CSV Export
+![FormCraft Responses](docs/screenshots/responses.png)
+
+### Analytics
+![FormCraft Analytics](docs/screenshots/analytics.png)
+
+### Login
+![FormCraft Login](docs/screenshots/login.png)
 
 ---
 

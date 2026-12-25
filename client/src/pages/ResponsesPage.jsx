@@ -171,30 +171,30 @@ export default function ResponsesPage() {
                 <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
                   <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
                     <tr>
-                      <th className="whitespace-nowrap px-4 py-3">Submitted</th>
+                      <th className="whitespace-nowrap px-3 py-3">Submitted</th>
                       {form?.questions.map((q) => (
-                        <th key={q.id} className="max-w-[220px] truncate px-4 py-3">
+                        <th key={q.id} className="max-w-[180px] truncate px-3 py-3">
                           {q.label}
                         </th>
                       ))}
-                      <th className="px-4 py-3 text-right">Actions</th>
+                      <th className="whitespace-nowrap px-3 py-3 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {responses.map((response) => (
                       <tr key={response._id} className="hover:bg-slate-50">
-                        <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500">
+                        <td className="whitespace-nowrap px-3 py-3 text-xs text-slate-500">
                           {new Date(response.submittedAt).toLocaleString()}
                         </td>
                         {form?.questions.map((q) => (
                           <td
                             key={q.id}
-                            className="max-w-[220px] truncate px-4 py-3 text-slate-700"
+                            className="max-w-[180px] truncate px-3 py-3 text-slate-700"
                           >
                             {getAnswerValue(response, q.id)}
                           </td>
                         ))}
-                        <td className="whitespace-nowrap px-4 py-3 text-right">
+                        <td className="whitespace-nowrap px-3 py-3 text-right">
                           <div className="inline-flex items-center gap-1">
                             <button
                               type="button"
